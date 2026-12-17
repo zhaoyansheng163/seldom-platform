@@ -43,6 +43,8 @@ def copytree(source_dir: str, target_dir: str) -> None:
             raise
 
     # 删除
-    shutil.rmtree(target_dir, onexc=handle_remove_read_only)
+    # shutil.rmtree(target_dir, onexc=handle_remove_read_only)
+    # 注意: onerror 适用于 Python 3.10/3.11 (3.12+ 改名为 onexc)
+    shutil.rmtree(target_dir, onerror=handle_remove_read_only)
     # 复制
     shutil.copytree(source_dir, target_dir)

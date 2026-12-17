@@ -12,6 +12,11 @@ WORKDIR /app
 #RUN yum update -y && \
 #    yum install -y gcc gcc-c++ make libpq-devel && \
 #    yum clean all
+# 将内网 yum 源替换为公网源
+RUN sed -i 's/mirrors.cloud.aliyuncs.com/mirrors.aliyun.com/g' /etc/yum.repos.d/*.repo
+
+RUN yum install -y git && \
+    yum clean all
 
 # Install Python dependencies
 COPY requirements.txt /app/
